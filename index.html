@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>白老师的无暖摄影艺术展 | Bai's Photography Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Cinzel:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'off-white': '#FDFBF7',   // 官网米白
+                        'nikki-gold': '#D4AF37',   // 香槟金
+                        'nikki-dark': '#1A1A1A',   // 深邃黑
+                        'soft-gray': '#888888',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', 'serif'], // 中文宋体
+                        cinzel: ['"Cinzel"', 'serif'],       // 英文欧式字体
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.05)',
+                        'gold-glow': '0 4px 20px rgba(212, 175, 55, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            background-color: #FDFBF7; 
+            color: #1A1A1A; 
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 视差背景 */
+        .hero-section {
+            background-image: url('image_0.png'); 
+            background-attachment: fixed; 
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        @media (pointer: coarse) { .hero-section { background-attachment: scroll; } }
+
+        /* 磨砂玻璃 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: var(--tw-shadow-glass);
+        }
+
+        /* 欧式装饰线 */
+        .divider-gold {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .divider-gold::before, .divider-gold::after {
+            content: '';
+            height: 1px;
+            width: 40px;
+            background-color: #D4AF37;
+            opacity: 0.6;
+        }
+
+        /* 社交按钮 */
+        .nav-social-link {
+            display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem;
+            border-radius: 9999px; border: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 0.7rem; font-family: 'Cinzel', serif; font-weight: 600;
+            transition: all 0.3s ease; color: #555;
+        }
+        .nav-social-link:hover { border-color: #D4AF37; color: #D4AF37; background: #fff; }
+
+        /* 图片加载占位符 */
+        .img-placeholder {
+            display: flex; align-items: center; justify-content: center;
+            background: #f0f0f0; color: #999; font-size: 12px; height: 100%; width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed top-0 w-full z-50 bg-gradient-to-b from-white/95 via-white/80 to-transparent py-4 px-6 md:px-10 flex flex-col md:flex-row justify-between items-center backdrop-blur-sm transition-all duration-300">
+        <div class="flex items-center gap-3 mb-2 md:mb-0">
+            <div class="w-8 h-8 rounded-full border border-nikki-gold flex items-center justify-center text-nikki-gold text-sm">✦</div>
+            <div class="flex flex-col">
+                <span class="font-cinzel font-bold text-base tracking-[0.2em] text-nikki-dark leading-none">BAI'S GALLERY</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="text-[10px] font-cinzel text-gray-400 mr-2 tracking-widest hidden md:block">FOLLOW ME @白白白拍了</span>
+            <a href="https://www.xiaohongshu.com" target="_blank" class="nav-social-link">RED NOTE</a>
+            <a href="https://www.bilibili.com" target="_blank" class="nav-social-link">BILIBILI</a>
+        </div>
+    </nav>
+
+    <header class="hero-section h-screen min-h-[600px] flex flex-col items-center justify-center text-center relative px-6">
+        <div class="absolute inset-0 bg-white/10 backdrop-blur-[1px]"></div>
+        
+        <div class="relative z-10 animate-fade-in-up max-w-4xl">
+            <div class="divider-gold mb-4 opacity-80">
+                <span class="text-nikki-gold text-xs font-cinzel tracking-[0.3em]">INFINITY NIKKI PHOTOGRAPHY</span>
+            </div>
+            
+            <h1 class="font-serif text-5xl md:text-7xl text-nikki-dark font-bold mb-4 drop-shadow-lg leading-tight">
+                白老师的<br><span class="font-light italic">无暖摄影之旅</span>
+            </h1>
+            <p class="font-cinzel text-sm md:text-base text-nikki-gold tracking-[0.4em] mb-10 uppercase">
+                A Journey of Light & Shadow in Miraland
+            </p>
+            
+            <div class="glass-panel py-6 px-10 rounded-full inline-block">
+                <p class="font-serif text-gray-700 text-sm md:text-base tracking-widest italic">
+                    “以镜头为笔，在奇迹大陆绘写自由的诗篇”
+                </p>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 animate-bounce text-nikki-dark/50">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 relative bg-[#fffcf5]">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-full border-l border-r border-nikki-gold/5 pointer-events-none"></div>
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 text-[120px] font-cinzel text-nikki-gold/5 pointer-events-none select-none">VISION</div>
+
+        <div class="max-w-3xl mx-auto relative z-10 text-center">
+            <div class="mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl text-nikki-dark mb-2">光影随心 · 自由探索</h2>
+                <span class="font-cinzel text-nikki-gold text-xs tracking-[0.4em] uppercase block">Philosophy of Exploration</span>
+            </div>
+
+            <div class="space-y-8">
+                <p class="font-serif text-lg md:text-xl text-gray-700 leading-relaxed">
+                    在浩渺的奇迹大陆，镜头不仅是眼睛的延伸，<br>
+                    更是心灵触碰世界的<span class="text-nikki-gold border-b border-nikki-gold/30 pb-1">触角</span>。
+                </p>
+                <div class="w-1 h-12 bg-gradient-to-b from-transparent via-nikki-gold to-transparent mx-auto opacity-50"></div>
+                <p class="font-serif text-base md:text-lg text-gray-600 leading-loose">
+                    我们追逐晨曦的第一缕微光，<br>
+                    也迷恋永夜中璀璨的星河。<br>
+                    这不是简单的记录，而是一场关于<strong>自由与美好</strong>的深情告白。<br>
+                    在每一次快门轻响的瞬间，<br>
+                    我们将稍纵即逝的风景，凝固成永恒的<strong>幸福</strong>。
+                </p>
+                <div class="pt-8">
+                    <span class="font-cinzel text-2xl text-nikki-gold opacity-60">✦ ✦ ✦</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 md:px-12 bg-off-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="font-serif text-3xl md:text-4xl text-nikki-dark font-bold mb-2">奇想力爆发 · 风格万象</h2>
+                <span class="font-cinzel text-xs md:text-sm text-soft-gray tracking-[0.3em] uppercase">Explosion of Imagination & Style</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="group">
+                    <div class="relative h-[450px] overflow-hidden rounded-t-[100px] rounded-b-xl shadow-glass">
+                        <img src="image_1.png" class="w-full h-full object-cover object-top transition duration-1000 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="现代潮流">
+                        <div class="img-placeholder hidden">图片加载失败 (image_1.png)</div>
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition"></div>
+                    </div>
+                    <div class="text-center mt-6">
+                        <h3 class="font-serif text-xl font-bold text-nikki-dark">现代潮流</h3>
+                        <span class="font-cinzel text-xs text-nikki-gold tracking-widest block mt-1">MODERN CHIC</span>
+                        <div class="w-6 h-[1px] bg-gray-300 mx-auto mt-3"></div>
+                        <p class="font-sans text-xs text-gray-500 mt-3 font-light">摩登都市的律动与张力</p>
+                    </div>
+                </div>
+                <div class="group md:-mt-12">
+                    <div class="relative h-[450px] overflow-hidden rounded-t-[100px] rounded-b-xl shadow-glass">
+                        <img src="image_2.png" class="w-full h-full object-cover object-top transition duration-1000 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="古风韵味">
+                        <div class="img-placeholder hidden">图片加载失败 (image_2.png)</div>
+                         <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition"></div>
+                    </div>
+                    <div class="text-center mt-6">
+                        <h3 class="font-serif text-xl font-bold text-nikki-dark">古韵流芳</h3>
+                        <span class="font-cinzel text-xs text-nikki-gold tracking-widest block mt-1">ORIENTAL ELEGANCE</span>
+                        <div class="w-6 h-[1px] bg-gray-300 mx-auto mt-3"></div>
+                         <p class="font-sans text-xs text-gray-500 mt-3 font-light">穿越千年的东方诗意</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-[450px] overflow-hidden rounded-t-[100px] rounded-b-xl shadow-glass">
+                        <img src="image_3.png" class="w-full h-full object-cover object-top transition duration-1000 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="欧式宫廷">
+                        <div class="img-placeholder hidden">图片加载失败 (image_3.png)</div>
+                         <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition"></div>
+                    </div>
+                    <div class="text-center mt-6">
+                        <h3 class="font-serif text-xl font-bold text-nikki-dark">宫廷华章</h3>
+                        <span class="font-cinzel text-xs text-nikki-gold tracking-widest block mt-1">ROYAL AESTHETIC</span>
+                        <div class="w-6 h-[1px] bg-gray-300 mx-auto mt-3"></div>
+                         <p class="font-sans text-xs text-gray-500 mt-3 font-light">极尽奢华的古典梦境</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 md:px-12 bg-white relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="font-serif text-3xl md:text-4xl text-nikki-dark font-bold mb-2">光影魔术 · 捕捉灵魂</h2>
+                <span class="font-cinzel text-xs md:text-sm text-soft-gray tracking-[0.3em] uppercase">The Art of Light & Shadow</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="group relative aspect-square overflow-hidden rounded-none shadow-lg">
+                    <img src="image_4.png" class="w-full h-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="逆光">
+                    <div class="img-placeholder hidden">图片加载失败 (image_4.png)</div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-8 text-white">
+                        <h3 class="font-serif text-2xl font-bold">晨曦初照</h3>
+                        <span class="font-cinzel text-[10px] tracking-widest text-nikki-gold mt-1">MORNING GLORY</span>
+                    </div>
+                </div>
+                <div class="group relative aspect-square overflow-hidden rounded-none shadow-lg md:mt-12">
+                    <img src="image_5.png" class="w-full h-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="柔光">
+                    <div class="img-placeholder hidden">图片加载失败 (image_5.png)</div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-8 text-white">
+                        <h3 class="font-serif text-2xl font-bold">午后静谧</h3>
+                        <span class="font-cinzel text-[10px] tracking-widest text-nikki-gold mt-1">AFTERNOON PEACE</span>
+                    </div>
+                </div>
+                <div class="group relative aspect-square overflow-hidden rounded-none shadow-lg">
+                    <img src="image_6.png" class="w-full h-full object-cover transition duration-700 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="夜景">
+                    <div class="img-placeholder hidden">图片加载失败 (image_6.png)</div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-8 text-white">
+                        <h3 class="font-serif text-2xl font-bold">星河长夜</h3>
+                        <span class="font-cinzel text-[10px] tracking-widest text-nikki-gold mt-1">STARRY NIGHT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 md:px-12 bg-off-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-16 gap-4">
+                <div>
+                    <h2 class="font-serif text-3xl md:text-5xl text-nikki-dark font-bold">极致运镜</h2>
+                    <span class="font-cinzel text-xs text-nikki-gold tracking-[0.4em] uppercase block mt-2">Dynamic Composition</span>
+                </div>
+                <div class="w-full md:w-auto h-[1px] bg-gray-300 flex-grow md:mx-8"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                <div class="relative group">
+                    <div class="overflow-hidden shadow-2xl border-[8px] border-white h-[500px]">
+                        <img src="image_7.png" class="w-full h-full object-cover object-top transition duration-[1.5s] group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="纵深">
+                        <div class="img-placeholder hidden">图片加载失败 (image_7.png)</div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 shadow-xl max-w-[200px]">
+                        <h3 class="font-serif text-lg font-bold">纵深探索</h3>
+                        <p class="font-cinzel text-[10px] text-gray-400">DEPTH & PERSPECTIVE</p>
+                    </div>
+                </div>
+                <div class="relative group md:mt-24">
+                    <div class="overflow-hidden shadow-2xl border-[8px] border-white h-[500px]">
+                        <img src="image_8.png" class="w-full h-full object-cover object-top transition duration-[1.5s] group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="瞬间">
+                        <div class="img-placeholder hidden">图片加载失败 (image_8.png)</div>
+                    </div>
+                    <div class="absolute -top-6 -left-6 bg-white p-6 shadow-xl max-w-[200px] z-10">
+                        <h3 class="font-serif text-lg font-bold">动静瞬间</h3>
+                        <p class="font-cinzel text-[10px] text-gray-400">FROZEN MOMENT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 md:px-12 bg-white relative">
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-nikki-gold to-transparent opacity-30"></div>
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl text-nikki-dark font-bold mb-2">口碑见证</h2>
+                <span class="font-cinzel text-xs text-soft-gray tracking-[0.3em] uppercase">Voices from Community</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-8 border border-gray-100 hover:border-nikki-gold/30 hover:shadow-gold-glow transition duration-500 bg-off-white">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="font-cinzel text-4xl text-gray-200">“</span>
+                        <div class="text-[10px] font-bold text-nikki-gold border border-nikki-gold px-2 py-1">构图视角</div>
+                    </div>
+                    <p class="font-serif text-sm text-gray-600 leading-relaxed mb-6 italic">
+                        构图绝了！每一张都像电影海报，白老师太会抓重点了，完全不是游客照！
+                    </p>
+                    <div class="flex items-center gap-3 border-t border-gray-200 pt-4">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs">📷</div>
+                        <p class="font-bold text-xs text-nikki-dark">ID: 顾我心安</p>
+                    </div>
+                </div>
+                <div class="p-8 border border-gray-100 hover:border-nikki-gold/30 hover:shadow-gold-glow transition duration-500 bg-off-white">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="font-cinzel text-4xl text-gray-200">“</span>
+                        <div class="text-[10px] font-bold text-nikki-gold border border-nikki-gold px-2 py-1">光影美学</div>
+                    </div>
+                    <p class="font-serif text-sm text-gray-600 leading-relaxed mb-6 italic">
+                        这光影运用堪比专业大片，把暖暖拍出了我买不起的高级定制感，太绝了。
+                    </p>
+                    <div class="flex items-center gap-3 border-t border-gray-200 pt-4">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs">✨</div>
+                        <p class="font-bold text-xs text-nikki-dark">ID: Rise</p>
+                    </div>
+                </div>
+                 <div class="p-8 border border-gray-100 hover:border-nikki-gold/30 hover:shadow-gold-glow transition duration-500 bg-off-white">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="font-cinzel text-4xl text-gray-200">“</span>
+                        <div class="text-[10px] font-bold text-nikki-gold border border-nikki-gold px-2 py-1">故事叙述</div>
+                    </div>
+                    <p class="font-serif text-sm text-gray-600 leading-relaxed mb-6 italic">
+                        照片里有故事！感觉比游戏主线剧情还要生动，这才是真正的瞬间定格。
+                    </p>
+                    <div class="flex items-center gap-3 border-t border-gray-200 pt-4">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs">📖</div>
+                        <p class="font-bold text-xs text-nikki-dark">ID: 之风知雪</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#111] text-white py-20 text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+        <div class="relative z-10 max-w-xl mx-auto px-6">
+            <h2 class="font-cinzel text-2xl md:text-3xl mb-4 tracking-[0.2em] text-nikki-gold">JOIN THE COMMUNITY</h2>
+            <p class="font-serif font-light text-gray-400 mb-10 text-xs">
+                与白老师一起探讨镜头下的无限可能
+            </p>
+            <div class="inline-flex flex-col items-center group cursor-pointer transition-all hover:transform hover:scale-105">
+                <div class="w-14 h-14 rounded-full border border-nikki-gold/50 flex items-center justify-center text-2xl mb-4 text-nikki-gold">✦</div>
+                 <p class="text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-2">QQ Group</p>
+                <div class="text-3xl font-cinzel font-bold tracking-widest text-white select-all">1027790067</div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-white/10 text-[10px] text-gray-600 uppercase tracking-widest flex flex-col md:flex-row justify-center gap-4">
+                <span>© 2024 Bai's Photography</span>
+                <span class="hidden md:block">|</span>
+                <span>Designed for Infinity Nikki Fans</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
